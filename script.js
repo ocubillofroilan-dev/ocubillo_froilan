@@ -78,7 +78,6 @@ const L = {
 const $ = (s) => document.querySelector(s),
   $$ = (s) => document.querySelectorAll(s),
   root = document.documentElement;
-const seq = (n, a, b) => Array.from({ length: b - a + 1 }, (_, i) => `./images/${n}${a + i}.png`);
 /* screenshots kept in a project folder: ./images/<folder>/<folder><number>.png */
 const shots = (f, a, b) => Array.from({ length: b - a + 1 }, (_, i) => `./images/${f}/${f}${a + i}.png`);
 
@@ -299,9 +298,11 @@ $("#lg").innerHTML = [0, 1]
 const P = [
   {
     t: "PET Bottle Filament Maker",
+    full: "Arduino-Based Polyethylene Terephthalate (PET) Bottle Filament Maker (Thesis)",
     k: "Thesis",
     d: "An Arduino-based system designed to transform recycled PET bottles into 3D printing filament through cleaning, cutting, heating, and extrusion processes. I led the team and developed the system’s C++ logic, designed mechanical components using AutoCAD, and worked on the electrical wiring and system integration.",
     s: "Arduino, C++, AutoCAD",
+    v: "Turns discarded PET bottles into 3D printing filament, giving waste plastic a second life as a useful material.",
     u: "",
     im: ["./images/thesis/thesis.png", ...shots("thesis", 1, 6)],
   },
@@ -310,22 +311,25 @@ const P = [
     k: "Independent project",
     d: "A disaster preparedness and emergency information system designed to help barangay residents access important safety guides, emergency hotlines, evacuation centers, and public announcements. Developed with a public-facing interface and a secure admin panel for managing information, alerts, and emergency resources.",
     s: "Flutter, Dart, Go, Firebase",
+    v: "Puts emergency hotlines, evacuation centers, safety guides and announcements in one place for residents of Barangay Dayap and Calauan, in English and Filipino.",
     u: "https://handa-barangay.vercel.app/",
-    im: ["./image/handa_img.png"],
+    im: ["./images/image/handa_img.png"],
   },
   {
     t: "Student Management System",
     k: "Independent project",
     d: "A web-based student management platform designed to organize and manage student records, courses, grades, attendance, and class schedules. Features a RESTful API, secure authentication, and role-based access control to manage different user permissions. Deployed using Render and Vercel.",
     s: "FastAPI, Python, Supabase, Tailwind CSS, HTML, JavaScript",
+    v: "Brings student records, grades, attendance and schedules into one system, with role-based access so each user only sees what they are allowed to.",
     u: "https://student-system-management-frontend.vercel.app/",
-    im: ["./image/student-system.png"],
+    im: ["./images/image/student-system.png"],
   },
   {
     t: "Job Finder Application",
     k: "Academic project",
     d: "A web-based job search and recruitment platform designed to connect job seekers with employers in San Pablo, Laguna. The system allows employers to post job opportunities and applicants to explore available positions. I led the team and contributed to the MySQL database design and management.",
     s: "PHP, MySQL, HTML, CSS, JavaScript, XAMPP",
+    v: "Gives job seekers and employers in San Pablo, Laguna one local place to post openings and find work.",
     u: "",
     im: shots("jobfinder", 0, 20),
   },
@@ -334,14 +338,16 @@ const P = [
     k: "Independent project",
     d: "A laundry shop management application with separate interfaces for public customers and shop owners. Features include Firebase authentication, laundry service management, and real-time order status tracking, allowing customers to monitor the progress of their laundry from submission to completion. Built with a Go backend and Firebase integration.",
     s: "Flutter, Dart, Go, Firebase",
+    v: "Customers can check prices and opening hours and track their laundry online by name, while the owner manages services and orders in one place.",
     u: "https://empty-laundry-app.vercel.app/",
-    im: ["./image/Neatify.png"],
+    im: ["./images/image/Neatify.png"],
   },
   {
     t: "AutoStature Device",
     k: "Academic project",
     d: "An Arduino-based height measurement device that uses an ultrasonic sensor to calculate a person’s height in real time and display the measurement on an LCD screen. Designed to provide a simple and automated approach to height measurement through sensor integration and hardware programming.",
     s: "Arduino, C++, AutoCAD",
+    v: "Replaces manual height measuring with an automatic reading shown on an LCD screen in real time.",
     u: "",
     im: ["./images/autostature/autostature.png", ...shots("autostature", 1, 4)],
     h: 1,
@@ -351,16 +357,18 @@ const P = [
     k: "Independent project",
     d: "An interactive birthday surprise website featuring a custom-designed 3D environment inspired by Drum Island from the anime One Piece. I created the 3D model using Tinkercad and integrated it into the website as a GLB model using HTML, CSS, and JavaScript, bringing the island-inspired birthday experience to life through a web-based 3D scene.",
     s: "HTML, CSS, JavaScript, GLB 3D model, Tinkercad",
+    v: "Turns a birthday greeting into an interactive 3D experience that opens in any web browser, with no app to install.",
     u: "https://happybirthdaycess-coral.vercel.app/",
-    im: ["./image/happy.png"],
+    im: ["./images/image/happy.png"],
   },
   {
     t: "Customer Relationship Management System",
     k: "Independent project",
     d: "A web-based CRM platform designed to manage client information, verification records, and customer support requests. Features secure authentication, complete CRUD operations for client management, and a ticketing system that allows clients to submit concerns and staff members to manage and respond to support requests. Built to streamline client record management and customer service operations.",
     s: "Django, Python, MySQL, HTML, CSS, JavaScript",
+    v: "Helps staff check whether an email sender belongs to a client before helping them, and shows which support tickets nobody is working on yet.",
     u: "https://clientdesk-y0ws.onrender.com",
-    im: ["./image/CRM.png"],
+    im: ["./images/image/CRM.png"],
     h: 1,
   },
   {
@@ -368,8 +376,9 @@ const P = [
     k: "Independent project",
     d: "A web-based secure notes application with user authentication and session management. Allows users to create, view, edit, and manage personal notes while ensuring that each account can only access its own saved information. Built with Flask and SQLAlchemy for backend logic and database operations.",
     s: "Flask, Python, SQLAlchemy, HTML, CSS, JavaScript",
+    v: "Keeps every user’s notes private: each account can only open its own notes.",
     u: "https://my-notes-demo.onrender.com",
-    im: seq("note", 1, 4),
+    im: [],
     h: 1,
   },
   {
@@ -377,8 +386,9 @@ const P = [
     k: "Independent project",
     d: "A personal responsive portfolio website designed to showcase my projects, technical skills, and development journey. Built with HTML, CSS, and JavaScript, featuring an interactive layout and responsive design to provide a smooth browsing experience across desktop and mobile devices.",
     s: "HTML, CSS, JavaScript",
+    v: "Gives recruiters one place to see my projects, skills and resume, in light or dark mode on desktop, tablet and phone.",
     u: "https://ocubillofroilan-dev.github.io/ocubillo_froilan/",
-    im: seq("port", 1, 6),
+    im: [],
     h: 1,
   },
 ];
@@ -392,13 +402,6 @@ const demoBtn = (p) =>
     : p.im.length
       ? `<button class="btn p" data-m aria-label="Demo of ${p.t}, view screenshots">Demo</button>`
       : `<button class="btn" disabled title="Coming soon">Demo soon</button>`;
-/* banners live in the "image" folder; if the files are in "images" instead, fall back to that folder automatically */
-const altSrc = (el) => {
-  if (el.dataset.alt || !el.src.includes("/image/")) return false;
-  el.dataset.alt = "1";
-  el.src = el.src.replace("/image/", "/images/");
-  return true;
-};
 $("#pg").innerHTML = P.map(
   (p, i) =>
     `<article class="pc${i > 3 ? " hid" : ""}" data-i="${i}"><div class="pm">${p.im.length ? `<img src="${p.im[0]}" alt="${p.t}" loading="lazy">` : PH(p)}${p.im.length > 1 ? `<button class="ar al" aria-label="Previous image">&#8249;</button><button class="ar arr" aria-label="Next image">&#8250;</button><span class="cn">1/${p.im.length}</span>` : ""}</div><small>${p.k}${p.u ? '<span class="lv">Live demo</span>' : ""}</small><h3>${p.t}</h3><p class="tg">${p.s}</p><div class="pb"><button class="btn" data-d>Description</button>${demoBtn(p)}</div></article>`,
@@ -414,7 +417,6 @@ $$("#pg .pc").forEach((c) => {
   const cn = c.querySelector(".cn");
   const go = (k) => {
     n = (k + p.im.length) % p.im.length;
-    img.dataset.alt = "";
     img.src = p.im[n];
     cn.textContent = `${n + 1}/${p.im.length}`;
   };
@@ -437,7 +439,6 @@ $$("#pg .pc").forEach((c) => {
     fails = 0;
   };
   img.onerror = () => {
-    if (altSrc(img)) return;
     fails++;
     if (fails >= Math.min(p.im.length, 3)) dead();
     else go(n + 1);
@@ -668,14 +669,15 @@ let gprj = null,
   gn = 0;
 function describe(p) {
   $("#pdk").textContent = p.k;
-  $("#pdt").textContent = p.t;
+  $("#pdt").textContent = p.full || p.t;
   $("#pdd").textContent = p.d;
+  $("#pdv").textContent = p.v || "";
+  $("#pdvw").hidden = !p.v;
   $("#pds").textContent = p.s;
   pd.showModal();
 }
 function gset(k) {
   gn = (k + gprj.im.length) % gprj.im.length;
-  $("#gi").dataset.alt = "";
   $("#gi").src = gprj.im[gn];
   $("#gi").alt = `${gprj.t} screenshot ${gn + 1}`;
   $("#gt").textContent = `${gprj.t} · ${gn + 1}/${gprj.im.length}`;
@@ -689,7 +691,6 @@ function gallery(p, k) {
 }
 $("#gprev").onclick = () => gset(gn - 1);
 $("#gnext").onclick = () => gset(gn + 1);
-$("#gi").onerror = () => altSrc($("#gi"));
 gl.addEventListener("keydown", (e) => {
   if (!gprj || gprj.im.length < 2) return;
   if (e.key === "ArrowRight") gset(gn + 1);
