@@ -2244,3 +2244,21 @@ nav a.on::after {
   background: #210535;
   border-color: #210535;
 }
+/* impact line inside the project description pop-up */
+#pd .pv {
+  border-left: 3px solid var(--sage);
+  padding: 2px 0 2px 12px;
+  margin: 14px 0 12px;
+}
+#pd .pv b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--sage);
+  font: 400 0.78rem var(--pf);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#pd .pv p {
+  margin: 0;
+  color: var(--ink);
+}
