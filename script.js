@@ -378,7 +378,7 @@ const P = [
     s: "Flask, Python, SQLAlchemy, HTML, CSS, JavaScript",
     v: "Keeps every user’s notes private: each account can only open its own notes.",
     u: "https://my-notes-demo.onrender.com",
-    im: [],
+    im: ["./images/image/note.png"],
     h: 1,
   },
   {
@@ -388,7 +388,7 @@ const P = [
     s: "HTML, CSS, JavaScript",
     v: "Gives recruiters one place to see my projects, skills and resume, in light or dark mode on desktop, tablet and phone.",
     u: "https://ocubillofroilan-dev.github.io/ocubillo_froilan/",
-    im: [],
+    im: ["./images/image/mine.png"],
     h: 1,
   },
 ];
@@ -421,12 +421,6 @@ $$("#pg .pc").forEach((c) => {
     cn.textContent = `${n + 1}/${p.im.length}`;
   };
   img.onclick = () => gallery(p, n);
-  /* wide website screenshots are shown whole (with a small border above and below) instead of being cropped on the sides */
-  const fit = () => {
-    img.style.objectFit = img.naturalWidth / img.naturalHeight > 1.9 ? "contain" : "cover";
-  };
-  img.addEventListener("load", fit);
-  if (img.complete && img.naturalWidth) fit();
   let fails = 0;
   const dead = () => {
     img.outerHTML = PH(p);
