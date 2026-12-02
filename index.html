@@ -8,6 +8,31 @@
       name="description"
       content="Computer Engineering graduate building APIs and apps with Python, Go, Flutter, Firebase and Supabase."
     />
+    <script>
+      /* intro: plays on the first visit and after every reload; skipped for direct section links, reduced motion and ?noboot (?boot forces it) */
+      (function () {
+        try {
+          var d = document.documentElement,
+            q = location.search;
+          var off =
+            matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            location.hash ||
+            /[?&]noboot\b/.test(q);
+          var seen = false;
+          var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+          var reload = nav ? nav.type === "reload" : performance.navigation && performance.navigation.type === 1; /* a reload, including a hard reload, plays it again */
+          try {
+            seen = !!sessionStorage.getItem("booted");
+          } catch (e) {}
+          if (!off && (!seen || reload || /[?&]boot\b/.test(q))) {
+            d.classList.add("booting");
+            setTimeout(function () {
+              d.classList.remove("booting");
+            }, 9000); /* safety net: never block the page */
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,6 +42,26 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div id="boot" role="status" aria-label="Loading portfolio">
+      <div class="bo-tiles" aria-hidden="true"></div>
+      <div class="bo-win">
+        <div class="bo-bar" aria-hidden="true"><i></i><i></i><i></i><span>froilan_ocubillo.exe</span></div>
+        <div class="bo-body">
+          <div class="bo-main">
+            <pre class="bo-text" aria-hidden="true"></pre>
+            <div class="bo-row" aria-hidden="true">
+              <div class="bo-prog"><span></span></div>
+              <b class="bo-pct">0%</b>
+            </div>
+          </div>
+          <div class="bo-char" aria-hidden="true">
+            <img src="./images/first/P1.png" alt="" onerror="this.remove()" />
+            <img src="./images/first/P2.png" alt="" onerror="this.remove()" />
+            <img src="./images/first/P3.png" alt="" onerror="this.remove()" />
+          </div>
+        </div>
+      </div>
+    </div>
     <header>
       <div class="w">
         <a href="#hero" class="logo">Froilan Ocubillo</a>
@@ -184,7 +229,7 @@
           <div class="cs">
             <div class="cl">
               <div class="inf" id="inf" aria-live="polite">
-                <div class="cno"><span id="cn1">01</span><small id="cn2">/ 12</small></div>
+                <div class="cno"><span id="cn1">01</span><small id="cn2">/ 14</small></div>
                 <p class="ci" id="ci"></p>
                 <h3 id="ct"></h3>
               </div>

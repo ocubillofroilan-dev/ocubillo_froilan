@@ -2269,3 +2269,232 @@ nav a.on::after {
   object-fit: cover;
   object-position: center top;
 }
+/* ===== intro: boot screen (typing), then the page is released piece by piece ===== */
+#boot {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #210535;
+  cursor: default;
+}
+html.booting #boot,
+html.bo-rel #boot {
+  display: flex;
+}
+#boot.tiled {
+  background: transparent;
+}
+html.booting body {
+  overflow: hidden;
+}
+.bo-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  pointer-events: none;
+}
+.bo-tiles i {
+  background: #210535;
+  box-shadow: inset 0 0 0 1px rgba(53, 198, 216, 0.06);
+}
+.bo-tiles i.out {
+  animation: boTile 0.35s steps(4) forwards;
+}
+@keyframes boTile {
+  to {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+.bo-win {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  border: 3px solid #f4d5e0;
+  background: #2b0b3f;
+  box-shadow: 6px 6px 0 #c774b2;
+  font-family: var(--pf);
+  cursor: default;
+}
+.bo-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #c774b2;
+  color: #210535;
+  font-size: 0.9rem;
+}
+.bo-bar i {
+  width: 10px;
+  height: 10px;
+  background: #35c6d8;
+}
+.bo-bar span {
+  margin-left: 4px;
+}
+.bo-body {
+  padding: 18px 18px 20px;
+  color: #f4d5e0;
+  font-size: clamp(0.8rem, 3.4vw, 1rem);
+  line-height: 1.8;
+}
+.bo-text {
+  min-height: 9.5em;
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bo-text b {
+  color: #35c6d8;
+  font-weight: 400;
+}
+.bo-cur {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 2px;
+  background: #35c6d8;
+  vertical-align: -0.15em;
+  animation: boBlink 0.9s steps(2) infinite;
+}
+@keyframes boBlink {
+  50% {
+    opacity: 0;
+  }
+}
+.bo-prog {
+  height: 18px;
+  margin-top: 12px;
+  border: 2px solid #f4d5e0;
+  padding: 2px;
+}
+.bo-prog span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #35c6d8 0 10px, transparent 10px 13px);
+}
+#boot.go .bo-win {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+/* the page assembles: header first, then the window, heading, text, stats, buttons, icons, note */
+@keyframes boIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html.bo-rel header {
+  animation: boIn 0.5s steps(5) both;
+}
+html.bo-rel #hero .w > :nth-child(1) {
+  animation: boIn 0.5s steps(5) 0.15s both;
+}
+html.bo-rel #hero .w > :nth-child(2) {
+  animation: boIn 0.5s steps(5) 0.28s both;
+}
+html.bo-rel #hero .w > :nth-child(3) {
+  animation: boIn 0.5s steps(5) 0.4s both;
+}
+html.bo-rel #hero .w > :nth-child(4) {
+  animation: boIn 0.5s steps(5) 0.52s both;
+}
+html.bo-rel #hero .w > :nth-child(5) {
+  animation: boIn 0.5s steps(5) 0.64s both;
+}
+html.bo-rel #hero .w > :nth-child(6) {
+  animation: boIn 0.5s steps(5) 0.72s both;
+}
+html.bo-rel #hero .w > :nth-child(7) {
+  animation: boIn 0.5s steps(5) 0.8s both;
+}
+/* ===== intro v2: pixel character, live percentage, scanlines, window pop-in ===== */
+.bo-win {
+  animation: boPop 0.3s steps(4) backwards;
+}
+@keyframes boPop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bo-win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+}
+.bo-body {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+.bo-main {
+  flex: 1;
+  min-width: 0;
+}
+.bo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.bo-row .bo-prog {
+  flex: 1;
+  margin: 0;
+}
+.bo-pct {
+  min-width: 3.3em;
+  color: #35c6d8;
+  font-weight: 400;
+  text-align: right;
+}
+.bo-text b,
+.bo-pct {
+  text-shadow: 0 0 10px rgba(53, 198, 216, 0.55);
+}
+.bo-char {
+  position: relative;
+  flex: none;
+  width: 112px;
+  aspect-ratio: 509 / 743;
+}
+.bo-char img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  image-rendering: pixelated;
+}
+.bo-char img.on {
+  opacity: 1;
+}
+@media (max-width: 480px) {
+  .bo-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .bo-char {
+    order: -1;
+    width: 84px;
+    margin: 0 auto;
+  }
+}

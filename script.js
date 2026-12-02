@@ -754,7 +754,7 @@ addEventListener(
   },
   { passive: true },
 );
-(() => {
+const runCounters = () => {
   const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   $$(".px b").forEach((el) => {
     const n = +el.dataset.n;
@@ -766,7 +766,7 @@ addEventListener(
       if (p < 1) requestAnimationFrame(f);
     })(performance.now());
   });
-})();
+};
 
 /* ---------- Pixel hero animation ---------- */
 /* Pixel hero: typing loop, hover = look, long hover = hello */
@@ -825,4 +825,165 @@ addEventListener(
       enter();
       setTimeout(leave, 4500);
     }, 3000);
+})();
+
+/* ---------- Intro: typing boot screen that waits for the real page, then releases it piece by piece ---------- */
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains("booting")) {
+    runCounters();
+    return;
+  }
+  const boot = $("#boot"),
+    text = $(".bo-text"),
+    fill = $(".bo-prog span"),
+    pctEl = $(".bo-pct"),
+    tiles = $(".bo-tiles"),
+    shell = [...$$("header, main, footer")];
+  shell.forEach((e) => (e.inert = true));
+
+  /* tiles that cover the page and dissolve from the centre outwards at the end */
+  const cols = Math.ceil(innerWidth / 72),
+    rows = Math.ceil(innerHeight / 72);
+  tiles.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  tiles.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+  for (let i = 0; i < cols * rows; i++) tiles.appendChild(document.createElement("i"));
+
+  const lines = [
+    { t: "$ run froilan_ocubillo.exe", ms: 20, wait: 80 },
+    { t: "> loading skills ........... ok", ms: 7 },
+    { t: `> loading projects ......... ${P.length} found`, ms: 7 },
+    { t: `> loading certificates ..... ${C.length} found`, ms: 7 },
+    { t: "> building portfolio ....... ", ms: 7 },
+  ];
+  const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;"),
+    paint = (x) =>
+      esc(x)
+        .replace(/^([$>])/, "<b>$1</b>")
+        .replace(/(ok|\d+ found)$/, "<b>$1</b>"),
+    cur = document.createElement("span"),
+    timers = [];
+  cur.className = "bo-cur";
+  let done = false,
+    typed = false,
+    loaded = false,
+    pct = 0,
+    lastRow = null;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms)),
+    t0 = performance.now();
+
+  /* the intro only ends once the fonts and all the hero pictures are really ready (never longer than 6 seconds) */
+  const fontsOk = document.fonts
+      ? Promise.race([
+          Promise.all(['400 1em "Pixelify Sans"', '600 1em "Pixelify Sans"', '400 1em Lato', '700 1em Lato'].map((f) => document.fonts.load(f))).catch(() => {}),
+          new Promise((r) => setTimeout(r, 4000)),
+        ])
+      : Promise.resolve(),
+    heroOk = Promise.all(
+      [...$$("#sc img")].map(
+        (im) =>
+          im.complete ||
+          new Promise((r) => {
+            im.addEventListener("load", r);
+            im.addEventListener("error", r);
+          }),
+      ),
+    );
+  Promise.race([Promise.all([fontsOk, heroOk]), new Promise((r) => setTimeout(r, 6000))]).then(() => (loaded = true));
+
+  const release = () => {
+    if (done) return;
+    done = true;
+    timers.forEach(clearTimeout);
+    try {
+      sessionStorage.setItem("booted", "1");
+    } catch (e) {}
+    boot.classList.add("go", "tiled");
+    const mid = Math.hypot(cols / 2, rows / 2);
+    [...tiles.children].forEach((t, k) => {
+      const r = Math.floor(k / cols),
+        c = k % cols,
+        d = Math.hypot(c - (cols - 1) / 2, r - (rows - 1) / 2) / mid;
+      t.style.animationDelay = d * 520 + Math.random() * 140 + "ms";
+      t.classList.add("out");
+    });
+    root.classList.add("bo-rel");
+    root.classList.remove("booting");
+    shell.forEach((e) => (e.inert = false));
+    removeEventListener("keydown", onKey);
+    setTimeout(runCounters, 300);
+    setTimeout(() => {
+      boot.remove();
+      root.classList.remove("bo-rel");
+    }, 1500);
+  };
+  const onKey = (e) => {
+    if (["Escape", "Enter", " "].includes(e.key)) {
+      e.preventDefault();
+      release();
+    }
+  };
+  addEventListener("keydown", onKey);
+  boot.addEventListener("click", release);
+
+  /* progress: natural pace up to about 92%, creeps slowly while the page is still loading, jumps to 100% when ready */
+  const tick = () => {
+    if (done) return;
+    const el = performance.now() - t0,
+      base = Math.min(92, (el / 2300) * 92),
+      creep = Math.min(5, Math.max(0, (el - 2300) / 3000) * 5),
+      target = loaded && typed ? 100 : base + creep;
+    pct = Math.min(target, pct + Math.max(0.4, (target - pct) * 0.12));
+    fill.style.width = pct + "%";
+    pctEl.textContent = Math.floor(pct) + "%";
+    if (pct >= 99.9) {
+      fill.style.width = "100%";
+      pctEl.textContent = "100%";
+      if (lastRow) {
+        lastRow.innerHTML = paint(lines[lines.length - 1].t + "ok");
+        lastRow.appendChild(cur);
+      }
+      return later(release, 320);
+    }
+    requestAnimationFrame(tick);
+  };
+  const typeLine = (i) => {
+    if (done) return;
+    if (i >= lines.length) {
+      typed = true;
+      return;
+    }
+    const { t, ms, wait = 0 } = lines[i],
+      row = document.createElement("div");
+    text.appendChild(row);
+    let k = 0;
+    const step = () => {
+      if (done) return;
+      row.textContent = t.slice(0, ++k);
+      row.appendChild(cur);
+      if (k < t.length) later(step, ms);
+      else {
+        row.innerHTML = paint(t);
+        row.appendChild(cur);
+        if (i === lines.length - 1) lastRow = row;
+        later(() => typeLine(i + 1), 70 + wait);
+      }
+    };
+    step();
+  };
+  /* you, typing: the same frame cycle as the hero character */
+  const frames = [...$$(".bo-char img")],
+    cycle = [0, 1, 2, 1];
+  let fi = 0;
+  const showFrame = () => frames.forEach((f, j) => f.classList.toggle("on", j === cycle[fi] % frames.length));
+  const typing = () => {
+    if (done || !frames.length) return;
+    fi = (fi + 1) % cycle.length;
+    showFrame();
+    later(typing, 110 + Math.random() * 80);
+  };
+  showFrame();
+  later(typing, 150);
+  later(() => typeLine(0), 150);
+  requestAnimationFrame(tick);
 })();
