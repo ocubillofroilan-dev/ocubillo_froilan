@@ -456,10 +456,12 @@ $$("#pg .pc").forEach((c) => {
 
 /* ---------- Certificates (file name or list of names to try) ---------- */
 const C = [
-  ["Top Performer and Top QA Performer, October and November", "Nextvas"],
-  ["On-the-Job Training: 400 hours completed", "Furukawa Automotive Systems"],
-  ["Perfect Attendance, On-the-Job Training", "Furukawa Automotive Systems"],
-  ["TESDA National Certificate - Computer Systems Servicing", "TESDA"],
+  ["Top QA Performer, November", "Nextvas", "QA_Nov.jpg"],
+  ["Top QA Performer, December", "Nextvas", "QA_Dec.jpg"],
+  ["Top Outstanding Performance, November", "Nextvas", ["Oustanding_Nov.jpg", "Outstanding_Nov.jpg"]],
+  ["Top Outstanding Performance, December", "Nextvas", "Outstanding_Dec.jpg"],
+  ["On-the-Job Training: 400 hours completed", "Furukawa Automotive Systems", "OJT.jpg"],
+  ["TESDA National Certificate - Computer Systems Servicing", "TESDA", null, "Waiting for schedule of assessment"],
   ["Go (Golang)", "Coddy Tech", "Go.png"],
   ["Dart", "Coddy Tech", "Dart.png"],
   ["JavaScript", "freeCodeCamp", "fcc-javascript.png"],
@@ -498,9 +500,9 @@ const C = [
 
 /* ---------- Certificates: card stack ---------- */
 /* Certificates: fly-away infinite card stack (certificates with images come first) */
-const D = [...C.filter((c) => c[2]), ...C.filter((c) => !c[2])].map(([t, o, f]) => {
+const D = [...C.filter((c) => c[2]), ...C.filter((c) => !c[2])].map(([t, o, f, w]) => {
   const a = [].concat(f || []);
-  return { t, o, src: a.length ? `./images/${a[0]}` : "", c: a.slice(1), ok: !!a.length };
+  return { t, o, w, src: a.length ? `./images/${a[0]}` : "", c: a.slice(1), ok: !!a.length };
 });
 const N = D.length,
   stk = $("#stk"),
@@ -509,7 +511,7 @@ const N = D.length,
   fs = $("#fs"),
   lock = { on: false };
 const face = (d) =>
-  `<div class="cf"><span class="cfi">${d.o}</span><b>${d.t}</b><span class="cfs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>`;
+  `<div class="cf"><span class="cfi">${d.o}</span><b>${d.t}</b>${d.w ? `<span class="cfw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${d.w}</span>` : `<span class="cfs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`}</div>`;
 stk.innerHTML = D.map(
   (d, i) =>
     `<figure class="cd" data-p="0">${d.ok ? `<img src="${d.src}" alt="${d.t}, ${d.o}" draggable="false" loading="${i < 4 ? "eager" : "lazy"}">` : face(d)}</figure>`,
@@ -530,7 +532,7 @@ function layout() {
 function paint() {
   $("#cn1").textContent = String(cur + 1).padStart(2, "0");
   $("#cn2").textContent = "/ " + String(N).padStart(2, "0");
-  $("#ci").textContent = D[cur].o;
+  $("#ci").textContent = D[cur].w ? D[cur].o + " · " + D[cur].w : D[cur].o;
   $("#ct").textContent = D[cur].t;
   $("#fb").hidden = !D[cur].ok;
 }
