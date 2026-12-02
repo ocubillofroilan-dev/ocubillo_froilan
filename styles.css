@@ -2498,3 +2498,18 @@ html.bo-rel #hero .w > :nth-child(7) {
     margin: 0 auto;
   }
 }
+/* certificate without an image yet: shows its status instead of a check mark */
+.cfw {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px dashed #7b347e;
+  color: #7b347e;
+  font: 400 0.85rem/1.3 var(--pf);
+  letter-spacing: 0.04em;
+}
+.cfw svg {
+  flex: none;
+}
