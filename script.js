@@ -456,12 +456,12 @@ $$("#pg .pc").forEach((c) => {
 
 /* ---------- Certificates (file name or list of names to try) ---------- */
 const C = [
+  ["TESDA National Certificate II - Computer Systems Servicing", "TESDA", ["TESDA_CSS.png", "TESDA_CSS.jpg", "TESDA_CSS.jpeg"]],
   ["Top QA Performer, November", "Nextvas", "QA_Nov.jpg"],
   ["Top QA Performer, December", "Nextvas", "QA_Dec.jpg"],
   ["Top Outstanding Performance, November", "Nextvas", ["Oustanding_Nov.jpg", "Outstanding_Nov.jpg"]],
   ["Top Outstanding Performance, December", "Nextvas", "Outstanding_Dec.jpg"],
   ["On-the-Job Training: 400 hours completed", "Furukawa Automotive Systems", "OJT.jpg"],
-  ["TESDA National Certificate II - Computer Systems Servicing", "TESDA", ["TESDA_CSS.png", "TESDA_CSS.jpg", "TESDA_CSS.jpeg"]],
   ["Go (Golang)", "Coddy Tech", "Go.png"],
   ["Dart", "Coddy Tech", "Dart.png"],
   ["JavaScript", "freeCodeCamp", "fcc-javascript.png"],
