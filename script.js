@@ -135,7 +135,7 @@ $("#tl").innerHTML =
   `<h3>Work history</h3><div class="tlx">${EXP.map(([d, t, g, s, b]) => `<div class="r"><div class="d">${d}</div><div class="bd"><div class="hd"><b>${t}</b></div><small>${s}</small><ul>${b.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`).join("")}</div>` +
   `<h3>Education</h3><div class="edm"><div class="d">2020 – 2024</div><div><h4>BS Computer Engineering</h4><small>Pamantasan ng Lungsod ng San Pablo, graduated July 2024</small></div></div>` +
   `<p class="edo"><em>Earlier</em><span>Senior High School, TVL Industrial Arts, Luzonian Center of Excellence for Science and Technology, with honors (2018&nbsp;–&nbsp;2020)</span><span>Junior High School, Dayap National High School, with honors (2014&nbsp;–&nbsp;2018)</span><span>Elementary School, Dayap Elementary School, Annex (2008&nbsp;–&nbsp;2014)</span></p>` +
-  `<h3>TESDA NC II Training: Computer Systems Servicing</h3><div class="td">${TD.map(([k, t]) => `<div class="tc"><i>${TI[k]}</i><div><b>${t}</b><span class="tagc">NC II</span></div></div>`).join("")}</div><a class="tlk" href="#certs">View certificates <span aria-hidden="true">&rarr;</span></a>`;
+  `<h3>TESDA National Certificate II: Computer Systems Servicing</h3><div class="td">${TD.map(([k, t]) => `<div class="tc"><i>${TI[k]}</i><div><b>${t}</b><span class="tagc">NC II</span></div></div>`).join("")}</div><a class="tlk" href="#certs">View certificates <span aria-hidden="true">&rarr;</span></a>`;
 
 /* ---------- Skill icons (devicon CDN + inline fallbacks) ---------- */
 const FULL = ["chatgpt", "canva", "capcut", "postgres"];
@@ -461,7 +461,7 @@ const C = [
   ["Top Outstanding Performance, November", "Nextvas", ["Oustanding_Nov.jpg", "Outstanding_Nov.jpg"]],
   ["Top Outstanding Performance, December", "Nextvas", "Outstanding_Dec.jpg"],
   ["On-the-Job Training: 400 hours completed", "Furukawa Automotive Systems", "OJT.jpg"],
-  ["TESDA National Certificate - Computer Systems Servicing", "TESDA", null, "Waiting for schedule of assessment"],
+  ["TESDA National Certificate II - Computer Systems Servicing", "TESDA", ["TESDA_CSS.png", "TESDA_CSS.jpg", "TESDA_CSS.jpeg"]],
   ["Go (Golang)", "Coddy Tech", "Go.png"],
   ["Dart", "Coddy Tech", "Dart.png"],
   ["JavaScript", "freeCodeCamp", "fcc-javascript.png"],
